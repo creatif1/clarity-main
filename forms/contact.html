@@ -1,0 +1,53 @@
+<!-- Contact form: drop this where the PHP form used to be. -->
+<!-- Replace YOUR-FORM-ENDPOINT-HERE with the address your form service gives you. -->
+
+<style>
+  .contact-form { max-width: 480px; margin: 0 auto; font-family: inherit; }
+  .contact-form label { display: block; margin: 0 0 4px; font-weight: 600; }
+  .contact-form .field { margin-bottom: 18px; }
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%; box-sizing: border-box; padding: 10px 12px;
+    font: inherit; border: 1px solid #8a8a8a; border-radius: 4px; background: #fff; color: #111;
+  }
+  .contact-form textarea { min-height: 120px; resize: vertical; }
+  .contact-form input:focus,
+  .contact-form textarea:focus { outline: 3px solid #1a5fb4; outline-offset: 1px; }
+  .contact-form button {
+    padding: 11px 28px; font: inherit; font-weight: 600; cursor: pointer;
+    border: 0; border-radius: 4px; background: #1a5fb4; color: #fff;
+  }
+  .contact-form button:hover { background: #154c91; }
+  .contact-form .hp { position: absolute; left: -9999px; }
+</style>
+
+<form class="contact-form" action="YOUR-FORM-ENDPOINT-HERE" method="POST">
+  <div class="field">
+    <label for="cf-name">Your name</label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" required>
+  </div>
+
+  <div class="field">
+    <label for="cf-email">Your email address</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" required>
+  </div>
+
+  <div class="field">
+    <label for="cf-phone">Your telephone number</label>
+    <input id="cf-phone" name="phone" type="tel" autocomplete="tel" required>
+  </div>
+
+  <div class="field">
+    <label for="cf-about">What is this about?</label>
+    <textarea id="cf-about" name="about" required></textarea>
+  </div>
+
+  <!-- Spam trap: real visitors never see or fill this in -->
+  <div class="hp" aria-hidden="true">
+    <label for="cf-website">Leave this empty</label>
+    <input id="cf-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+  </div>
+
+  <button type="submit">Send</button>
+</form>
+
